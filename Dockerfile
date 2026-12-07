@@ -14,7 +14,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 COPY --from=frontend-builder /app/apps/web/out ./apps/web/out
 
-RUN python pipelines/bootstrap.py
+
+RUN mkdir -p /app/data/processed
 
 EXPOSE 8000
-CMD ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+CMD ["sh", "-c", "python -m pipelines.lightweight_init && exec uvicorn apps.api.main:app --host 0.0.0.0 --port 8000"]

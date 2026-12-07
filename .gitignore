@@ -9,3 +9,4 @@ data/raw/
 data/processed/*.db
 models/artifacts/*.pkl
 .env
+Dockerfile.backup
